@@ -1,0 +1,5 @@
+---
+- hosts: all
+  tasks:
+    - name: Apply frontend deployment
+      command: kubectl apply -f ~/frontend-deployment.yaml

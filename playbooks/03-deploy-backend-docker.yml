@@ -1,0 +1,12 @@
+---
+- hosts: all
+  become: yes
+  tasks:
+    - name: Run backend container
+      docker_container:
+        name: crms-backend
+        image: "{{ docker_registry }}/crms-backend:{{ image_tag }}"
+        state: started
+        restart_policy: always
+        ports:
+          - "5000:5000"

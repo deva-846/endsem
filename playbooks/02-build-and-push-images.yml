@@ -1,0 +1,24 @@
+---
+- hosts: all
+  tasks:
+    - name: Clone frontend repo
+      git:
+        repo: https://tinyurl.com/carrentalfrontend
+        dest: ~/frontend
+
+    - name: Clone backend repo
+      git:
+        repo: https://tinyurl.com/carrentalbackend
+        dest: ~/backend
+
+    - name: Build frontend image
+      command: docker build -t {{ docker_registry }}/crms-frontend:{{ image_tag }} ~/frontend
+
+    - name: Push frontend image
+      command: docker push {{ docker_registry }}/crms-frontend:{{ image_tag }}
+
+    - name: Build backend image
+      command: docker build -t {{ docker_registry }}/crms-backend:{{ image_tag }} ~/backend
+
+    - name: Push backend image
+      command: docker push {{ docker_registry }}/crms-backend:{{ image_tag }}
